@@ -195,6 +195,7 @@ function startGame() {
     levelStartTime=Date.now(); levelDeaths=0; levelCoins=0;
     updateGameUI();
     showScreen('game-screen');
+    resizeCanvas(); // 修复：游戏界面显示后重新调整Canvas尺寸
     initLevelFromBlueprint();
     state=GameState.PLAYING; lastTs=0;
     gameLoopId=requestAnimationFrame(gameLoop);
@@ -586,4 +587,9 @@ function clearRecords(){
     }
 }
 
-window.addEventListener('DOMContentLoaded', init);
+// 确保游戏初始化
+if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
